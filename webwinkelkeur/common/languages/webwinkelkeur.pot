@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: webwinkelkeur 3.43\n"
+"Project-Id-Version: webwinkelkeur 3.45\n"
 "Report-Msgid-Bugs-To: info@kiboit.com\n"
-"POT-Creation-Date: 2026-08-21 12:42+0000\n"
+"POT-Creation-Date: 2026-11-25 12:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -56,45 +56,45 @@ msgstr ""
 #: common/src/PhpCompatibilityCheck.php:13
 #. common/src/PhpCompatibilityCheck.php:13
 #, php-format
-msgid "The %s plugin is not compatible with PHP %s. Please upgrade to PHP 7.0.0 or higher."
+msgid "The %s plugin is not compatible with PHP %s. Please upgrade to PHP 7.4.0 or higher."
 msgstr ""
 
-#: common/src/WooCommerce.php:57
-#. common/src/WooCommerce.php:57
+#: common/src/WooCommerce.php:58
+#. common/src/WooCommerce.php:58
 msgid "Automatic product review sync did not run in the last 24 hours. Make sure that you have cron jobs configured, or sync manually."
 msgstr ""
 
-#: common/src/WooCommerce.php:199
-#. common/src/WooCommerce.php:199
+#: common/src/WooCommerce.php:203
+#. common/src/WooCommerce.php:203
 msgid "Invite was not send as customer did not consent."
 msgstr ""
 
-#: common/src/WooCommerce.php:207
-#. common/src/WooCommerce.php:207
+#: common/src/WooCommerce.php:211
+#. common/src/WooCommerce.php:211
 #, php-format
 msgid "The %s invitation could not be sent. %s"
 msgstr ""
 
-#: common/src/WooCommerce.php:221
-#. common/src/WooCommerce.php:221
+#: common/src/WooCommerce.php:225
+#. common/src/WooCommerce.php:225
 #, php-format
 msgid "The %s invitation could not be sent."
 msgstr ""
 
-#: common/src/WooCommerce.php:231
-#. common/src/WooCommerce.php:231
+#: common/src/WooCommerce.php:235
+#. common/src/WooCommerce.php:235
 #, php-format
 msgid "An invitation was sent to %s dashboard."
 msgstr ""
 
-#: common/src/WooCommerce.php:256
-#. common/src/WooCommerce.php:256
+#: common/src/WooCommerce.php:260
+#. common/src/WooCommerce.php:260
 #, php-format
 msgid "Add the %s for this product"
 msgstr ""
 
-#: common/src/WooCommerce.php:712
-#. common/src/WooCommerce.php:712
+#: common/src/WooCommerce.php:761
+#. common/src/WooCommerce.php:761
 msgid "Not registered."
 msgstr ""
 

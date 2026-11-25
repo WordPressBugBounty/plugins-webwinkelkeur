@@ -5,6 +5,7 @@ use Exception;
 use ReflectionMethod;
 use RuntimeException;
 use WC_Customer;
+use WC_Order;
 use WC_Product_Factory;
 use WP_Comment_Query;
 use WC_Comments;
@@ -62,6 +63,9 @@ class WooCommerce {
     public function set_order_language($order_id) {
         /** @var WC_Order $order */
         $order = wc_get_order($order_id);
+        if (!$order) {
+            return;
+        }
         $language_code = $this->detectOrderLanguage();
         if (!$order->get_meta('wpml_language') && $language_code) {
             $order->update_meta_data('wpml_language', $language_code);
@@ -86,7 +90,7 @@ class WooCommerce {
             return $gtranslate_lang;
         }
         if (isset($_COOKIE['googtrans'])) { // Gtranslate free version
-            $googtrans_cookie_value = sanitize_text_field($_COOKIE['googtrans']);
+            $googtrans_cookie_value = sanitize_text_field(wp_unslash($_COOKIE['googtrans']));
             $parts = explode('/', $googtrans_cookie_value);
             if (count($parts) >= 3 && $googtrans_lang = $this->sanitizeLanguageCode(end($parts))) {
                 return $googtrans_lang;
@@ -284,13 +288,14 @@ class WooCommerce {
     }
 
     private function insert_comment($order_id, $content) {
-        wp_insert_comment([
+        // wp_insert_comment() expects slashed data.
+        wp_insert_comment(wp_slash([
             'comment_post_ID'   => $order_id,
             'comment_author'    => $this->plugin->getName(),
             'comment_content'   => $content,
             'comment_agent'     => $this->plugin->getName(),
             'comment_type'      => 'order_note',
-        ]);
+        ]));
     }
 
     private function filter_data($value) {
@@ -498,11 +503,11 @@ class WooCommerce {
             }
         } elseif ($comment_id) {
             $comment_data['comment_ID'] = $comment_id;
-            if (wp_update_comment($comment_data) === false) {
+            if ($this->writeComment('wp_update_comment', $comment_data) === false) {
                 throw new RuntimeException("Could not update review: {$comment_id}");
             }
         } else {
-            if (!wp_insert_comment($comment_data)) {
+            if (!$this->writeComment('wp_insert_comment', $comment_data)) {
                 $this->failedInsertError($comment_data['comment_post_ID']);
             }
             WC_Comments::clear_transients($comment_data['comment_post_ID']);
@@ -562,6 +567,50 @@ class WooCommerce {
         ];
     }
 
+    /**
+     * Write a comment with wp_insert_comment() or wp_update_comment(). If that
+     * fails, retry once with 4-byte characters (emoji etc.) encoded as HTML
+     * entities: a utf8 (3-byte) column can't store them, and $wpdb refuses
+     * the whole row if we try. Similar to the retry in wp_new_comment().
+     *
+     * $comment_data is unslashed; both functions expect slashed data.
+     *
+     * @return int|false The function's return value.
+     */
+    private function writeComment(callable $write, array $comment_data) {
+        $result = $write(wp_slash($comment_data));
+        if ($result !== false) {
+            return $result;
+        }
+
+        $encoded_data = $comment_data;
+        foreach (['comment_author', 'comment_content'] as $field) {
+            $encoded_data[$field] = $this->encodeAstralChars($comment_data[$field]);
+        }
+        if ($encoded_data === $comment_data) {
+            return $result;
+        }
+
+        return $write(wp_slash($encoded_data));
+    }
+
+    /**
+     * Replace characters outside the Basic Multilingual Plane (U+10000 and up)
+     * with numeric HTML entities. Unlike wp_encode_emoji(), this covers every
+     * 4-byte character, not just known emoji.
+     */
+    private function encodeAstralChars(string $value): string {
+        $encoded = preg_replace_callback('/[\x{10000}-\x{10FFFF}]/u', function (array $m): string {
+            $b = $m[0];
+            $code_point = ((ord($b[0]) & 0x07) << 18)
+                | ((ord($b[1]) & 0x3F) << 12)
+                | ((ord($b[2]) & 0x3F) << 6)
+                | (ord($b[3]) & 0x3F);
+            return sprintf('&#x%x;', $code_point);
+        }, $value);
+        return $encoded ?? $value;
+    }
+
     private function logApiError(WebwinkelKeurAPIError $e) {
         global $wpdb;
         $wpdb->insert($this->plugin->getInviteErrorsTable(), [
@@ -601,7 +650,7 @@ class WooCommerce {
 
     public function getProductKeys() {
         $this->plugin->verifyAjaxRequest($this->getProductKeysNonce());
-        $selected_key = $_GET['selected_key'] ?? '';
+        $selected_key = wp_unslash($_GET['selected_key'] ?? '');
 
         wp_send_json([
             'status' => true,
@@ -729,14 +778,22 @@ class WooCommerce {
             return;
         }
 
-        if (!is_wc_endpoint_url('order-received') || $this->plugin->getOption('invite') != self::POPUP_OPTION) {
+        if (!function_exists('is_order_received_page') || !is_order_received_page()) {
+            return;
+        }
+
+        if ($this->plugin->getOption('invite') != self::POPUP_OPTION) {
+            return;
+        }
+
+        $order_id = absint(get_query_var(get_option('woocommerce_checkout_order_received_endpoint')));
+        $order = wc_get_order($order_id);
+        if (!$order instanceof WC_Order || !$this->canViewOrderReceived($order)) {
             return;
         }
 
         $shop_id = $this->plugin->getOption('wwk_shop_id');
         $api_key = $this->plugin->getOption('wwk_api_key');
-        $order_id = absint(get_query_var(get_option('woocommerce_checkout_order_received_endpoint')));
-        $order = wc_get_order($order_id);
 
         $created_data = $order->get_date_created();
         if ($created_data && $created_data->getTimestamp() <= strtotime('-10 minute')) {
@@ -761,6 +818,25 @@ class WooCommerce {
             htmlentities(strtolower($this->plugin->getName())),
             json_encode($order_data, JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS),
         );
+    }
+
+    /**
+     * Mirror WooCommerce's own order-received access check: the visitor must
+     * present the order key, and an order placed by a registered customer is
+     * only shown to that customer.
+     */
+    private function canViewOrderReceived(WC_Order $order): bool {
+        $order_key = isset($_GET['key']) ? wc_clean(wp_unslash($_GET['key'])) : '';
+        if (!is_string($order_key) || $order_key === '' || !hash_equals($order->get_order_key(), $order_key)) {
+            return false;
+        }
+
+        $customer_id = $order->get_customer_id();
+        if ($customer_id && get_current_user_id() !== $customer_id) {
+            return false;
+        }
+
+        return true;
     }
 
     private function getInviteDelay(): int {
