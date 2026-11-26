@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: webwinkelkeur 3.45\n"
+"Project-Id-Version: webwinkelkeur 3.46\n"
 "Report-Msgid-Bugs-To: info@kiboit.com\n"
-"POT-Creation-Date: 2026-11-25 12:08+0000\n"
+"POT-Creation-Date: 2026-11-26 10:50+0000\n"
 "PO-Revision-Date: 2026-08-21 10:54+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -93,8 +93,8 @@ msgstr "Eine Einladung wurde an das %s-Dashboard gesendet."
 msgid "Add the %s for this product"
 msgstr "%s für dieses Produkt hinzufügen"
 
-#. common/src/WooCommerce.php:761
-#: common/src/WooCommerce.php:761
+#. common/src/WooCommerce.php:779
+#: common/src/WooCommerce.php:779
 msgid "Not registered."
 msgstr "Nicht registriert."
 

@@ -3,7 +3,7 @@ Contributors: apeschar
 Tags: webwinkelkeur, sidebar, review, reviews, woocommerce, webwinkel keurmerk, webshop keurmerk, keurmerk
 Requires at least: 4.4
 Requires PHP: 7.4
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -77,6 +77,10 @@ add_filter('webwinkelkeur_request_invitation', function ($should_invite, WC_Orde
 5. WebwinkelKuer member page
 
 === Changelog ===
+
+= 3.46 - 2026-11-26 =
+* Bump **Tested up to** to WordPress 7.2.
+* Fix updated product reviews containing emoji (or other 4-byte characters) failing to sync on WordPress 7.2 on sites whose comments table still uses the `utf8` character set.
 
 = 3.45 - 2026-11-25 =
 * Require PHP 7.4.
