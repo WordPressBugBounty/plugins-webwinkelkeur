@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: webwinkelkeur 3.46\n"
+"Project-Id-Version: webwinkelkeur 3.47\n"
 "Report-Msgid-Bugs-To: info@kiboit.com\n"
-"POT-Creation-Date: 2026-11-26 10:50+0000\n"
+"POT-Creation-Date: 2026-12-04 06:18+0000\n"
 "PO-Revision-Date: 2026-08-21 10:54+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -37,13 +37,13 @@ msgstr "Ihre Shop-ID darf nur Ziffern enthalten."
 msgid "This is not a valid API key."
 msgstr "Dies ist kein gültiger API-Schlüssel."
 
-#. common/src/Admin.php:90
-#: common/src/Admin.php:90
+#. common/src/Admin.php:91
+#: common/src/Admin.php:91
 msgid "To send invitations, your API key is required."
 msgstr "Um Einladungen zu versenden, ist Ihr API-Schlüssel erforderlich."
 
-#. common/src/Admin.php:151
-#: common/src/Admin.php:151
+#. common/src/Admin.php:152
+#: common/src/Admin.php:152
 #, php-format
 msgid "An error occurred while requesting the %s invitation:"
 msgstr "Beim Anfordern der %s-Einladung ist ein Fehler aufgetreten:"
@@ -59,42 +59,42 @@ msgstr "Sie sind nicht berechtigt, diese Aktion auszuführen."
 msgid "The %s plugin is not compatible with PHP %s. Please upgrade to PHP 7.4.0 or higher."
 msgstr "Das Plugin %s ist nicht mit PHP %s kompatibel. Bitte aktualisieren Sie auf PHP 7.4.0 oder höher."
 
-#. common/src/WooCommerce.php:58
-#: common/src/WooCommerce.php:58
+#. common/src/WooCommerce.php:59
+#: common/src/WooCommerce.php:59
 msgid "Automatic product review sync did not run in the last 24 hours. Make sure that you have cron jobs configured, or sync manually."
 msgstr "Die automatische Synchronisierung der Produktbewertungen wurde in den letzten 24 Stunden nicht ausgeführt. Stellen Sie sicher, dass Cronjobs eingerichtet sind, oder synchronisieren Sie manuell."
 
-#. common/src/WooCommerce.php:203
-#: common/src/WooCommerce.php:203
+#. common/src/WooCommerce.php:204
+#: common/src/WooCommerce.php:204
 msgid "Invite was not send as customer did not consent."
 msgstr "Die Einladung wurde nicht versendet, da der Kunde nicht zugestimmt hat."
 
-#. common/src/WooCommerce.php:211
-#: common/src/WooCommerce.php:211
+#. common/src/WooCommerce.php:212
+#: common/src/WooCommerce.php:212
 #, php-format
 msgid "The %s invitation could not be sent. %s"
 msgstr "Die %s-Einladung konnte nicht versendet werden. %s"
 
-#. common/src/WooCommerce.php:225
-#: common/src/WooCommerce.php:225
+#. common/src/WooCommerce.php:226
+#: common/src/WooCommerce.php:226
 #, php-format
 msgid "The %s invitation could not be sent."
 msgstr "Die %s-Einladung konnte nicht versendet werden."
 
-#. common/src/WooCommerce.php:235
-#: common/src/WooCommerce.php:235
+#. common/src/WooCommerce.php:236
+#: common/src/WooCommerce.php:236
 #, php-format
 msgid "An invitation was sent to %s dashboard."
 msgstr "Eine Einladung wurde an das %s-Dashboard gesendet."
 
-#. common/src/WooCommerce.php:260
-#: common/src/WooCommerce.php:260
+#. common/src/WooCommerce.php:261
+#: common/src/WooCommerce.php:261
 #, php-format
 msgid "Add the %s for this product"
 msgstr "%s für dieses Produkt hinzufügen"
 
-#. common/src/WooCommerce.php:779
-#: common/src/WooCommerce.php:779
+#. common/src/WooCommerce.php:805
+#: common/src/WooCommerce.php:805
 msgid "Not registered."
 msgstr "Nicht registriert."
 
@@ -230,68 +230,78 @@ msgstr "Mit Multisite synchronisieren"
 msgid "Enable sync product reviews to multisite setup. Product will be matched by ID and SKU."
 msgstr "Synchronisierung der Produktbewertungen mit einer Multisite-Installation aktivieren. Produkte werden anhand von ID und SKU zugeordnet."
 
-#. common/templates/options.php:170
-#: common/templates/options.php:170
+#. common/templates/options.php:169
+#: common/templates/options.php:169
+msgid "Treat each variation as a separate product"
+msgstr "Jede Variante als eigenes Produkt behandeln"
+
+#. common/templates/options.php:173
+#: common/templates/options.php:173
+msgid "When enabled, each ordered variation gets its own review request and reviews in the dashboard. Use this when variations are different products, such as flavours or brands. When disabled, the dashboard groups reviews by parent product. Reviews synced to WooCommerce always appear on the parent product."
+msgstr "Ist diese Option aktiviert, erhält jede bestellte Variante eine eigene Bewertungsanfrage und eigene Bewertungen im Dashboard. Verwenden Sie diese Option, wenn Varianten unterschiedliche Produkte sind, etwa Geschmacksrichtungen oder Marken. Ist die Option deaktiviert, gruppiert das Dashboard Bewertungen nach Hauptprodukt. Mit WooCommerce synchronisierte Bewertungen erscheinen immer beim Hauptprodukt."
+
+#. common/templates/options.php:183
+#: common/templates/options.php:183
 msgid "Sync manually"
 msgstr "Manuell synchronisieren"
 
-#. common/templates/options.php:175
-#: common/templates/options.php:175
+#. common/templates/options.php:188
+#: common/templates/options.php:188
 msgid "Sync all reviews manually"
 msgstr "Alle Bewertungen manuell synchronisieren"
 
-#. common/templates/options.php:179
-#: common/templates/options.php:179
+#. common/templates/options.php:192
+#: common/templates/options.php:192
 msgid "Last sync"
 msgstr "Letzte Synchronisierung"
 
-#. common/templates/options.php:181
-#: common/templates/options.php:181
+#. common/templates/options.php:194
+#: common/templates/options.php:194
 msgid "Next sync"
 msgstr "Nächste Synchronisierung"
 
-#. common/templates/options.php:193
-#: common/templates/options.php:193
+#. common/templates/options.php:206
+#: common/templates/options.php:206
 msgid "Automatic detection"
 msgstr "Automatische Erkennung"
 
-#. common/templates/options.php:196
-#: common/templates/options.php:196
+#. common/templates/options.php:209
+#: common/templates/options.php:209
 msgid "Suggested keys"
 msgstr "Vorgeschlagene Schlüssel"
 
-#. common/templates/options.php:198
-#: common/templates/options.php:198
+#. common/templates/options.php:211
+#: common/templates/options.php:211
 msgid "Other keys"
 msgstr "Andere Schlüssel"
 
-#. common/templates/options.php:205
-#: common/templates/options.php:205
+#. common/templates/options.php:218
+#: common/templates/options.php:218
 msgid "Tell this plugin where to find the product <strong>GTIN</strong> by selecting a custom key. For example: if you use a field called <strong>_productcode</strong> to store the <strong>GTIN</strong>, you should select  <strong>_product_code</strong>. Our plugin also supports certain 3rd party plugins. If we found a supported plugin, this box is set to <strong>Automatic detection</strong>, you can still choose to select another key."
 msgstr "Teilen Sie diesem Plugin mit, wo es die <strong>GTIN</strong> des Produkts findet, indem Sie einen eigenen Schlüssel auswählen. Beispiel: Wenn Sie ein Feld namens <strong>_productcode</strong> zum Speichern der <strong>GTIN</strong> verwenden, sollten Sie <strong>_product_code</strong> auswählen. Unser Plugin unterstützt außerdem bestimmte Plugins von Drittanbietern. Wenn wir ein unterstütztes Plugin gefunden haben, ist dieses Feld auf <strong>Automatische Erkennung</strong> eingestellt; Sie können dennoch einen anderen Schlüssel auswählen."
 
-#. common/templates/options.php:211
-#: common/templates/options.php:211
+#. common/templates/options.php:224
+#: common/templates/options.php:224
 msgid "Add rich snippet"
 msgstr "Rich Snippet hinzufügen"
 
-#. common/templates/options.php:215
-#: common/templates/options.php:215
+#. common/templates/options.php:228
+#: common/templates/options.php:228
 msgid "Yes, add a rich snippet to the footer of my website."
 msgstr "Ja, ein Rich Snippet im Footer meiner Website hinzufügen."
 
-#. common/templates/options.php:218
-#: common/templates/options.php:218
+#. common/templates/options.php:231
+#: common/templates/options.php:231
 msgid "This allows Google to show your rating in the search results. Use at your own risk."
 msgstr "Dadurch kann Google Ihre Bewertung in den Suchergebnissen anzeigen. Die Verwendung erfolgt auf eigene Gefahr."
 
-#. common/templates/options.php:219
-#: common/templates/options.php:219
+#. common/templates/options.php:232
+#: common/templates/options.php:232
 msgid "More information."
 msgstr "Weitere Informationen."
 
-#. common/templates/options.php:266
-#: common/templates/options.php:266
+#. common/templates/options.php:279
+#: common/templates/options.php:279
 msgid "Syncing product reviews..."
 msgstr "Produktbewertungen werden synchronisiert ..."
 
