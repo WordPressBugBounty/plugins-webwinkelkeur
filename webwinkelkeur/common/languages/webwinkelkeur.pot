@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: webwinkelkeur 3.47\n"
+"Project-Id-Version: webwinkelkeur 3.48\n"
 "Report-Msgid-Bugs-To: info@kiboit.com\n"
-"POT-Creation-Date: 2026-12-04 06:18+0000\n"
+"POT-Creation-Date: 2026-12-21 17:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,42 +59,42 @@ msgstr ""
 msgid "The %s plugin is not compatible with PHP %s. Please upgrade to PHP 7.4.0 or higher."
 msgstr ""
 
-#: common/src/WooCommerce.php:59
-#. common/src/WooCommerce.php:59
+#: common/src/WooCommerce.php:61
+#. common/src/WooCommerce.php:61
 msgid "Automatic product review sync did not run in the last 24 hours. Make sure that you have cron jobs configured, or sync manually."
 msgstr ""
 
-#: common/src/WooCommerce.php:204
-#. common/src/WooCommerce.php:204
+#: common/src/WooCommerce.php:206
+#. common/src/WooCommerce.php:206
 msgid "Invite was not send as customer did not consent."
 msgstr ""
 
-#: common/src/WooCommerce.php:212
-#. common/src/WooCommerce.php:212
+#: common/src/WooCommerce.php:214
+#. common/src/WooCommerce.php:214
 #, php-format
 msgid "The %s invitation could not be sent. %s"
 msgstr ""
 
-#: common/src/WooCommerce.php:226
-#. common/src/WooCommerce.php:226
+#: common/src/WooCommerce.php:228
+#. common/src/WooCommerce.php:228
 #, php-format
 msgid "The %s invitation could not be sent."
 msgstr ""
 
-#: common/src/WooCommerce.php:236
-#. common/src/WooCommerce.php:236
+#: common/src/WooCommerce.php:243
+#. common/src/WooCommerce.php:243
 #, php-format
 msgid "An invitation was sent to %s dashboard."
 msgstr ""
 
-#: common/src/WooCommerce.php:261
-#. common/src/WooCommerce.php:261
+#: common/src/WooCommerce.php:268
+#. common/src/WooCommerce.php:268
 #, php-format
 msgid "Add the %s for this product"
 msgstr ""
 
-#: common/src/WooCommerce.php:805
-#. common/src/WooCommerce.php:805
+#: common/src/WooCommerce.php:891
+#. common/src/WooCommerce.php:891
 msgid "Not registered."
 msgstr ""
 

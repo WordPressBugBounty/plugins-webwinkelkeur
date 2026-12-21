@@ -212,8 +212,8 @@ abstract class BasePlugin {
         );
     }
 
-    private function getVersion(): string {
-        return '3.47';
+    public function getVersion(): string {
+        return '3.48';
     }
 
     private function getDefaultConfig(): array {
