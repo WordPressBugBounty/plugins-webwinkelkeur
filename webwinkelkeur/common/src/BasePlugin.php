@@ -213,7 +213,7 @@ abstract class BasePlugin {
     }
 
     public function getVersion(): string {
-        return '3.48';
+        return '3.49';
     }
 
     private function getDefaultConfig(): array {

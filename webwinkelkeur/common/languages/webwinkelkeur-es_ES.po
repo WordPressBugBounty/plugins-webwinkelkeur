@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: webwinkelkeur 3.48\n"
+"Project-Id-Version: webwinkelkeur 3.49\n"
 "Report-Msgid-Bugs-To: info@kiboit.com\n"
-"POT-Creation-Date: 2026-12-21 17:42+0000\n"
+"POT-Creation-Date: 2026-12-23 14:26+0000\n"
 "PO-Revision-Date: 2017-05-30 15:45+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -60,42 +60,42 @@ msgstr "No tiene permiso para realizar esta acción."
 msgid "The %s plugin is not compatible with PHP %s. Please upgrade to PHP 7.4.0 or higher."
 msgstr "El complemento %s no es compatible con PHP %s. Actualiza a PHP 7.4.0 o superior."
 
-#. common/src/WooCommerce.php:61
-#: common/src/WooCommerce.php:61
+#. common/src/WooCommerce.php:67
+#: common/src/WooCommerce.php:67
 msgid "Automatic product review sync did not run in the last 24 hours. Make sure that you have cron jobs configured, or sync manually."
 msgstr "La sincronización automática de reseñas de productos no se ha ejecutado en las últimas 24 horas.Asegúrate de tener configurados los trabajos cron o sincronícelos manualmente."
 
-#. common/src/WooCommerce.php:206
-#: common/src/WooCommerce.php:206
+#. common/src/WooCommerce.php:212
+#: common/src/WooCommerce.php:212
 msgid "Invite was not send as customer did not consent."
 msgstr "La invitación no se envió porque el cliente no dio su consentimiento."
 
-#. common/src/WooCommerce.php:214
-#: common/src/WooCommerce.php:214
+#. common/src/WooCommerce.php:220
+#: common/src/WooCommerce.php:220
 #, fuzzy, php-format
 msgid "The %s invitation could not be sent. %s"
 msgstr "La invitación de %s no ha podido ser enviada."
 
-#. common/src/WooCommerce.php:228
-#: common/src/WooCommerce.php:228
+#. common/src/WooCommerce.php:234
+#: common/src/WooCommerce.php:234
 #, php-format
 msgid "The %s invitation could not be sent."
 msgstr "La invitación de %s no ha podido ser enviada."
 
-#. common/src/WooCommerce.php:243
-#: common/src/WooCommerce.php:243
+#. common/src/WooCommerce.php:249
+#: common/src/WooCommerce.php:249
 #, php-format
 msgid "An invitation was sent to %s dashboard."
 msgstr "Se envió una invitación al panel de control de %s."
 
-#. common/src/WooCommerce.php:268
-#: common/src/WooCommerce.php:268
+#. common/src/WooCommerce.php:274
+#: common/src/WooCommerce.php:274
 #, php-format
 msgid "Add the %s for this product"
 msgstr "Añade el %s para este producto"
 
-#. common/src/WooCommerce.php:891
-#: common/src/WooCommerce.php:891
+#. common/src/WooCommerce.php:948
+#: common/src/WooCommerce.php:948
 msgid "Not registered."
 msgstr "No registrado."
 
